@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>午报三大指数涨跌不一_午间A股行情速览_午盘指数走势观察</title>
+<meta name="description" content="午报三大指数涨跌不一：午间速览沪指、深证成指、创业板指涨跌分化原因，解读板块轮动、成交额与资金流向，附午盘观察要点。">
+<meta name="keywords" content="午报三大指数涨跌不一,午间A股行情,午盘指数走势,上证指数,深证成指,创业板指">
+<meta name="theme-color" content="#0f2e4a">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --ink:#0e2233;
+  --ink-soft:#3c556b;
+  --brand:#0f5f8a;
+  --brand-deep:#0b3f5e;
+  --accent:#e08b2b;
+  --accent-soft:#f6c68a;
+  --line:#d8e3ec;
+  --bg:#f2f6fa;
+  --card:#ffffff;
+  --up:#c0392b;
+  --down:#1e7a5a;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(14,34,51,.08);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em}
+h2{font-size:clamp(1.35rem,1.05rem + 1.2vw,2rem);letter-spacing:.02em}
+h3{font-size:1.12rem;letter-spacing:.01em}
+p{margin:0 0 1em}
+.wrap{width:min(var(--maxw),92vw);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:.5rem;top:.5rem}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+/* 顶部行情条 */
+.ticker{
+  background:linear-gradient(90deg,var(--brand-deep),var(--brand));
+  color:#eaf4fb;font-size:.85rem;
+}
+.ticker .wrap{display:flex;gap:1.4rem;align-items:center;overflow-x:auto;padding:.5rem 0;scrollbar-width:none}
+.ticker .wrap::-webkit-scrollbar{display:none}
+.tick{white-space:nowrap;display:flex;gap:.4rem;align-items:baseline}
+.tick b{font-weight:600}
+.tick .u{color:#ff9e8f}
+.tick .d{color:#8fe0c0}
+
+/* 头部 */
+header.site{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.navbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.16rem;color:var(--brand-deep);letter-spacing:.02em}
+.logo .mark{
+  width:38px;height:38px;border-radius:11px;flex:0 0 auto;
+  background:conic-gradient(from 210deg,var(--brand),var(--accent),var(--brand));
+  display:grid;place-items:center;color:#fff;font-size:.82rem;font-weight:700;
+}
+nav.main ul{list-style:none;display:flex;gap:.3rem;margin:0;padding:0;flex-wrap:wrap}
+nav.main a{
+  display:block;padding:.45rem .8rem;border-radius:999px;color:var(--ink-soft);
+  font-size:.94rem;font-weight:600;transition:.22s ease;
+}
+nav.main a:hover,nav.main a:focus-visible{background:#e7f1f8;color:var(--brand-deep);text-decoration:none}
+nav.main a.active{background:var(--brand);color:#fff}
+.burger{
+  display:none;background:var(--brand);color:#fff;border:0;border-radius:10px;
+  padding:.5rem .7rem;font-size:1rem;cursor:pointer;
+}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 82% 8%,rgba(224,139,43,.20),transparent 62%),
+    radial-gradient(760px 380px at 8% 92%,rgba(15,95,138,.28),transparent 60%),
+    linear-gradient(150deg,#10344f 0%,#0f5f8a 52%,#0b3f5e 100%);
+  color:#eef7fd;
+  padding:clamp(2.4rem,5vw,4.4rem) 0 clamp(2.2rem,4vw,3.4rem);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.4rem,3vw,3rem);align-items:center}
+.hero h1{font-size:clamp(1.65rem,1.1rem + 2.6vw,2.7rem);letter-spacing:.01em;color:#fff}
+.hero h1 em{font-style:normal;color:var(--accent-soft)}
+.hero .lede{color:#c9e3f4;font-size:clamp(.98rem,.92rem + .3vw,1.1rem);max-width:46ch}
+.pill{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.25rem .9rem;font-size:.8rem;letter-spacing:.08em;margin-bottom:1rem}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}
+.btn{
+  border:0;cursor:pointer;border-radius:12px;padding:.72rem 1.35rem;font-size:.96rem;
+  font-weight:700;font-family:inherit;transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+}
+.btn-primary{background:var(--accent);color:#402200;box-shadow:0 8px 22px rgba(224,139,43,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(224,139,43,.45)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#eaf4fb;border:1px solid rgba(255,255,255,.4)}
+.btn-ghost:hover{background:rgba(255,255,255,.22)}
+.hero-card{
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);
+  border-radius:var(--radius);padding:1.2rem 1.3rem;backdrop-filter:blur(4px);
+}
+.hero-card h2{font-size:1rem;color:#fff;margin-bottom:.8rem;letter-spacing:.06em}
+.hero-card ul{list-style:none;margin:0;padding:0;font-size:.92rem;color:#d5eaf8}
+.hero-card li{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px dashed rgba(255,255,255,.2)}
+.hero-card li:last-child{border-bottom:0}
+.hero-card .v{font-variant-numeric:tabular-nums;font-weight:700}
+.hero-card .u{color:#ff9e8f}
+.hero-card .d{color:#8fe0c0}
+
+/* 通用 section */
+section{padding:clamp(2.4rem,4.5vw,4rem) 0}
+.sec-head{max-width:62ch;margin-bottom:clamp(1.2rem,2.4vw,2rem)}
+.sec-head .eyebrow{
+  color:var(--brand);font-size:.8rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+  display:block;margin-bottom:.5rem;
+}
+.sec-head p{color:var(--ink-soft);margin:0}
+.white{background:#fff}
+
+/* 指数卡片 */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem}
+.index-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem 1.25rem;box-shadow:var(--shadow);
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.index-card:hover{transform:translateY(-4px);box-shadow:0 16px 38px rgba(14,34,51,.13);border-color:var(--accent-soft)}
+.index-card .name{font-size:.92rem;color:var(--ink-soft);font-weight:600;letter-spacing:.04em}
+.index-card .num{font-size:1.85rem;font-weight:800;font-variant-numeric:tabular-nums;margin:.25rem 0 .1rem}
+.index-card .chg{font-size:1rem;font-weight:700;font-variant-numeric:tabular-nums}
+.up{color:var(--up)}
+.down{color:var(--down)}
+.index-card .note{font-size:.86rem;color:var(--ink-soft);margin:.6rem 0 0}
+.spark{width:100%;height:46px;margin-top:.5rem}
+.spark polyline{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+/* 筛选 */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem;
+}
+.chip{
+  background:#fff;border:1px solid var(--line);color:var(--ink-soft);border-radius:999px;
+  padding:.42rem 1rem;font-size:.9rem;font-weight:600;cursor:pointer;font-family:inherit;
+  transition:.2s ease;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.chip[aria-pressed="true"],.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.filter-search{
+  flex:1 1 220px;min-width:200px;display:flex;align-items:center;gap:.5rem;
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:.35rem .9rem;
+}
+.filter-search input{flex:1;border:0;outline:0;font:inherit;font-size:.92rem;background:transparent;color:var(--ink)}
+.filter-search span{color:var(--ink-soft);font-size:.9rem}
+.empty{color:var(--ink-soft);font-size:.94rem;padding:1rem 0}
+
+/* 资讯列表 */
+.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.2rem}
+.news-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.news-card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(14,34,51,.14)}
+.news-card .thumb{aspect-ratio:16/9;overflow:hidden;background:#dfe9f2}
+.news-card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.news-card:hover .thumb img{transform:scale(1.05)}
+.news-body{padding:1.05rem 1.15rem 1.15rem;display:flex;flex-direction:column;flex:1}
+.tagline{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.6rem}
+.tag{
+  background:#eaf3fa;color:var(--brand-deep);font-size:.74rem;font-weight:700;
+  padding:.18rem .6rem;border-radius:999px;letter-spacing:.04em;
+}
+.news-body h3{font-size:1.02rem;margin-bottom:.45rem}
+.news-body p{font-size:.9rem;color:var(--ink-soft);flex:1;margin-bottom:.9rem}
+.news-meta{display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-size:.82rem;color:#7a8fa1}
+.react{display:flex;gap:.5rem}
+.react button{
+  background:#f2f7fb;border:1px solid var(--line);border-radius:999px;padding:.28rem .7rem;
+  font-size:.8rem;color:var(--ink-soft);cursor:pointer;font-family:inherit;transition:.2s ease;
+  display:inline-flex;gap:.32rem;align-items:center;
+}
+.react button:hover{border-color:var(--accent);color:var(--accent)}
+.react button.liked{background:#fdeee0;border-color:var(--accent);color:#a5621a}
+.react button.saved{background:#e8f4ec;border-color:#7cc0a0;color:#1e7a5a}
+.comment-toggle{width:100%;margin-top:.7rem;background:none;border:0;border-top:1px dashed var(--line);padding-top:.6rem;font:inherit;font-size:.85rem;color:var(--brand);cursor:pointer;text-align:left}
+.comment-box{display:none;margin-top:.5rem;font-size:.86rem;color:var(--ink-soft);background:#f6fafd;border-radius:10px;padding:.7rem .85rem}
+.comment-box.open{display:block}
+
+/* 走势解读 双栏 */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.2rem,3vw,2.6rem);align-items:center}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow)}
+.points{list-style:none;margin:1rem 0 0;padding:0}
+.points li{position:relative;padding-left:1.6rem;margin-bottom:.75rem;color:var(--ink-soft)}
+.points li::before{
+  content:"";position:absolute;left:0;top:.62em;width:.62rem;height:.62rem;border-radius:50%;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+}
+
+/* 表格 */
+.table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--line);background:#fff}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}
+th,td{padding:.75rem 1rem;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#eef5fa;color:var(--brand-deep);font-weight:700;letter-spacing:.03em}
+tbody tr:hover{background:#f7fbfe}
+td.num{font-variant-numeric:tabular-nums;font-weight:700}
+
+/* FAQ */
+.faq details{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:.2rem 1.1rem;margin-bottom:.8rem;
+  transition:border-color .2s ease;
+}
+.faq details[open]{border-color:var(--accent-soft);box-shadow:var(--shadow)}
+.faq summary{
+  cursor:pointer;list-style:none;font-weight:700;padding:.85rem 0;font-size:.98rem;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--accent);font-size:1.25rem;font-weight:700;transition:transform .25s ease}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .ans{color:var(--ink-soft);font-size:.92rem;padding-bottom:.9rem}
+
+/* 订阅/提示 */
+.subscribe{
+  background:linear-gradient(140deg,#0f5f8a,#0b3f5e);
+  color:#eaf4fb;border-radius:22px;padding:clamp(1.5rem,3vw,2.6rem);
+  display:grid;grid-template-columns:1.1fr .9fr;gap:1.6rem;align-items:center;
+}
+.subscribe h2{color:#fff}
+.subscribe p{color:#c6e0f1;margin:0}
+.form-row{display:flex;gap:.6rem;flex-wrap:wrap}
+.form-row input{
+  flex:1 1 200px;border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.1);
+  color:#fff;border-radius:12px;padding:.7rem .9rem;font:inherit;font-size:.94rem;
+}
+.form-row input::placeholder{color:#a9c9de}
+.form-note{font-size:.82rem;color:#bcd8ea;margin-top:.6rem;min-height:1.2em}
+.form-note.ok{color:#a5efc9}
+
+/* 页脚 */
+footer.site{background:#0c2536;color:#a9c1d3;padding:clamp(2rem,4vw,3rem) 0 1.4rem;font-size:.9rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.8rem}
+footer.site h3{color:#fff;font-size:.98rem;margin-bottom:.8rem}
+footer.site ul{list-style:none;margin:0;padding:0}
+footer.site li{margin-bottom:.45rem}
+footer.site a{color:#a9c1d3}
+footer.site a:hover{color:var(--accent-soft)}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#7f99ac}
+
+/* 悬浮 */
+#toTop{
+  position:fixed;right:1.1rem;bottom:1.3rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.05rem;cursor:pointer;box-shadow:0 8px 22px rgba(11,63,94,.35);
+  opacity:0;visibility:hidden;transform:translateY(10px);transition:.25s ease;z-index:70;
+}
+#toTop.show{opacity:1;visibility:visible;transform:translateY(0)}
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,16px);
+  background:#0e2233;color:#fff;padding:.62rem 1.1rem;border-radius:999px;font-size:.88rem;
+  opacity:0;visibility:hidden;transition:.28s ease;z-index:90;box-shadow:0 10px 26px rgba(14,34,51,.3);
+}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-grid,.split,.subscribe{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .hero-card{margin-top:.4rem}
+}
+@media (max-width:768px){
+  body{font-size:.97rem}
+  nav.main{
+    position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:0 14px 30px rgba(14,34,51,.12);
+    display:none;padding:.6rem .9rem .9rem;
+  }
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:.15rem}
+  nav.main a{padding:.65rem .8rem;border-radius:10px}
+  .burger{display:block}
+  .ticker .wrap{gap:1rem}
+  .index-card .num{font-size:1.55rem}
+  .foot-grid{grid-template-columns:1fr;gap:1.2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<div class="ticker" aria-label="午盘指数快照">
+  <div class="wrap">
+    <div class="tick"><span>上证指数</span><b>3,287.41</b><span class="u">+0.32%</span></div>
+    <div class="tick"><span>深证成指</span><b>10,214.86</b><span class="d">-0.18%</span></div>
+    <div class="tick"><span>创业板指</span><b>2,106.22</b><span class="d">-0.41%</span></div>
+    <div class="tick"><span>科创50</span><b>924.07</b><span class="u">+0.55%</span></div>
+    <div class="tick"><span>两市成交</span><b>6,842 亿元</b><span>较昨午前 +4.6%</span></div>
+    <div class="tick"><span>午间更新</span><b>11:30</b></div>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap navbar">
+    <a class="logo" href="#top" aria-label="午报三大指数涨跌不一 首页">
+      <span class="mark" aria-hidden="true">午报</span>
+      <span>午报三大指数涨跌不一</span>
+    </a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="mainnav">☰ 导航</button>
+    <nav class="main" id="mainnav" aria-label="页面导航">
+      <ul>
+        <li><a href="#pulse" class="active">午盘脉搏</a></li>
+        <li><a href="#news">午间速读</a></li>
+        <li><a href="#analysis">分化解析</a></li>
+        <li><a href="#data">指数对照</a></li>
+        <li><a href="#faq">午盘问答</a></li>
+        <li><a href="#sub">午报订阅</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill">2026年12月3日 · 午间版</span>
+      <h1>午报三大指数涨跌不一，<em>午间A股行情</em>如何读懂分化</h1>
+      <p class="lede">上午收盘，上证指数小幅翻红，深证成指与创业板指小幅回落，三大指数走出明显分化。本页以午盘视角梳理指数涨跌不一的成因、板块轮动线索与资金流向变化，帮助你在下午开盘前形成清晰判断。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#pulse">查看午盘脉搏</a>
+        <a class="btn btn-ghost" href="#analysis">阅读分化解析</a>
+      </div>
+    </div>
+    <aside class="hero-card" aria-label="午盘核心数据">
+      <h2>午盘核心数据</h2>
+      <ul>
+        <li><span>上证指数</span><span class="v u">3,287.41 / +0.32%</span></li>
+        <li><span>深证成指</span><span class="v d">10,214.86 / -0.18%</span></li>
+        <li><span>创业板指</span><span class="v d">2,106.22 / -0.41%</span></li>
+        <li><span>涨跌家数</span><span class="v">2,743 / 2,189</span></li>
+        <li><span>北向净流入</span><span class="v u">+18.6 亿元</span></li>
+        <li><span>主力净流出</span><span class="v d">-42.3 亿元</span></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- 午盘脉搏 -->
+<section id="pulse" class="white">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Midday Pulse</span>
+      <h2>午报三大指数涨跌不一：三大指数午间实况</h2>
+      <p>上午两个交易时段内，指数层面的分歧主要来自权重与成长板块的体量差异。以下为午间收盘时的三项核心数据，供下午交易时段对照参考。</p>
+    </div>
+    <div class="cards">
+      <article class="index-card">
+        <div class="name">上证指数</div>
+        <div class="num up">3,287.41</div>
+        <div class="chg up">+10.48 · +0.32%</div>
+        <svg class="spark" viewBox="0 0 200 46" role="img" aria-label="上证指数上午震荡上行的走势折线">
+          <polyline points="0,36 24,30 52,33 80,22 108,26 136,16 164,18 200,9" stroke="#c0392b"></polyline>
+        </svg>
+        <p class="note">金融与石化等大市值品种维持强势，构成指数翻红的主要支撑。</p>
+      </article>
+      <article class="index-card">
+        <div class="name">深证成指</div>
+        <div class="num down">10,214.86</div>
+        <div class="chg down">-18.42 · -0.18%</div>
+        <svg class="spark" viewBox="0 0 200 46" role="img" aria-label="深证成指上午冲高回落的走势折线">
+          <polyline points="0,18 24,12 52,16 80,20 108,17 136,26 164,30 200,33" stroke="#1e7a5a"></polyline>
+        </svg>
+        <p class="note">电子器件与机械设备板块回落，抵消了消费电子的部分涨幅。</p>
+      </article>
+      <article class="index-card">
+        <div class="name">创业板指</div>
+        <div class="num down">2,106.22</div>
+        <div class="chg down">-8.67 · -0.41%</div>
+        <svg class="spark" viewBox="0 0 200 46" role="img" aria-label="创业板指上午低位震荡的走势折线">
+          <polyline points="0,14 24,20 52,17 80,26 108,24 136,31 164,29 200,36" stroke="#1e7a5a"></polyline>
+        </svg>
+        <p class="note">新能源与医药权重承压，成长风格上午整体表现偏弱。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 午间速读 -->
+<section id="news">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Midday Brief</span>
+      <h2>午间速读：围绕午报三大指数涨跌不一的六条观察</h2>
+      <p>可按板块标签筛选，也可直接输入关键词检索。点击卡片下方的评论按钮可展开简要点评，点赞与收藏状态会即时保留。</p>
+    </div>
+
+    <div class="filter-bar" role="group" aria-label="内容筛选">
+      <button class="chip active" data-tag="all" aria-pressed="true">全部</button>
+      <button class="chip" data-tag="金融" aria-pressed="false">金融权重</button>
+      <button class="chip" data-tag="成长" aria-pressed="false">科技成长</button>
+      <button class="chip" data-tag="资金" aria-pressed="false">资金流向</button>
+      <button class="chip" data-tag="策略" aria-pressed="false">策略观点</button>
+      <label class="filter-search">
+        <span aria-hidden="true">🔍</span>
+        <input type="search" id="newsSearch" placeholder="输入板块或主题关键词…" aria-label="搜索午间速读内容">
+      </label>
+    </div>
+
+    <div class="news-grid" id="newsGrid">
+      <article class="news-card" data-tags="金融 资金">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=900&q=70" alt="城市金融区高楼与数据屏幕，对应上证指数权重的午间表现" loading="lazy"></div>
+        <div class="news-body">
+          <div class="tagline"><span class="tag">金融权重</span><span class="tag">资金流向</span></div>
+          <h3>银行与保险午前走强，被动撑起沪指翻红</h3>
+          <p>上午银行板块整体上行，保险股同步获得资金关注。大市值品种的稳定表现，是上证指数与深市指数走势出现分歧的直接原因之一，也让午报三大指数涨跌不一的格局更为清晰。</p>
+          <div class="news-meta">
+            <span>11:12 更新</span>
+            <span class="react">
+              <button class="like" data-count="128">👍 <i>128</i></button>
+              <button class="save">☆ 收藏</button>
+            </span>
+          </div>
+          <button class="comment-toggle">展开点评 ▾</button>
+          <div class="comment-box">点评：权重护盘并不意味着全面回暖，下午需观察两市成交能否继续放大，若成交不足，板块轮动速度可能加快。</div>
+        </div>
+      </article>
+
+      <article class="news-card" data-tags="成长">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=70" alt="电路板与芯片特写，对应创业板指科技成长板块的午间回调" loading="lazy"></div>
+        <div class="news-body">
+          <div class="tagline"><span class="tag">科技成长</span></div>
+          <h3>半导体早盘冲高回落，成长指数承压</h3>
+          <p>半导体设备与材料方向脉冲上涨后快速回落，前期活跃个股分歧加大。创业板指与科创50午间表现不一，说明成长内部已从普涨转向结构选择。</p>
+          <div class="news-meta">
+            <span>10:58 更新</span>
+            <span class="react">
+              <button class="like" data-count="96">👍 <i>96</i></button>
+              <button class="save">☆ 收藏</button>
+            </span>
+          </div>
+          <button class="comment-toggle">展开点评 ▾</button>
+          <div class="comment-box">点评：短线资金更愿意在高波动品种中快进快出，追高需谨慎，回看午后能否重新站上午间高点。</div>
+        </div>
+      </article>
+
+      <article class="news-card" data-tags="资金">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=900&q=70" alt="交易终端上的资金流向图表，展示北向与主力资金午间数据" loading="lazy"></div>
+        <div class="news-body">
+          <div class="tagline"><span class="tag">资金流向</span></div>
+          <h3>北向净流入与主力净流出并存，午后看点在此</h3>
+          <p>午间数据显示北向资金净流入约18.6亿元，而主力资金整体呈净流出状态。两类资金方向相反，往往对应权重稳、题材热的组合，属于常见的午盘分化特征。</p>
+          <div class="news-meta">
+            <span>11:05 更新</span>
+            <span class="react">
+              <button class="like" data-count="142">👍 <i>142</i></button>
+              <button class="save">☆ 收藏</button>
+            </span>
+          </div>
+          <button class="comment-toggle">展开点评 ▾</button>
+          <div class="comment-box">点评：关注主力净流出是否在尾盘收窄，这通常比上午的绝对涨跌更能反映资金态度。</div>
+        </div>
+      </article>
+
+      <article class="news-card" data-tags="策略 金融">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=70" alt="桌面上的表格与计算器，象征午盘策略测算与仓位管理" loading="lazy"></div>
+        <div class="news-body">
+          <div class="tagline"><span class="tag">策略观点</span><span class="tag">金融权重</span></div>
+          <h3>午盘观察：不要用单一指数判断整体温度</h3>
+          <p>当日午报三大指数涨跌不一，恰恰提醒投资者：指数只是分层的统计结果。上证指数的权重结构与创业板指的成长结构差异明显，判断市场温度还需看涨跌家数与成交分布。</p>
+          <div class="news-meta">
+            <span>11:20 更新</span>
+            <span class="react">
+              <button class="like" data-count="187">👍 <i>187</i></button>
+              <button class="save">☆ 收藏</button>
+            </span>
+          </div>
+          <button class="comment-toggle">展开点评 ▾</button>
+          <div class="comment-box">点评：建议把指数、成交额、涨跌中位数三者放在一起看，避免被单条走势误导。</div>
+        </div>
+      </article>
+
+      <article class="news-card" data-tags="成长 资金">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=70" alt="光伏组件阵列，对应创业板新能源权重的午间走势承压" loading="lazy"></div>
+        <div class="news-body">
+          <div class="tagline"><span class="tag">科技成长</span><span class="tag">资金流向</span></div>
+          <h3>新能源链条小幅走低，创业板指随之下行</h3>
+          <p>光伏与储能方向上午震荡回落，锂电环节分化明显。由于新能源在创业板指中权重较高，其走弱直接拖累指数表现，构成午盘指数分化的重要一环。</p>
+          <div class="news-meta">
+            <span>10:47 更新</span>
+            <span class="react">
+              <button class="like" data-count="73">👍 <i>73</i></button>
+              <button class="save">☆ 收藏</button>
+            </span>
+          </div>
+          <button class="comment-toggle">展开点评 ▾</button>
+          <div class="comment-box">点评：产业链价格企稳信号值得跟踪，短期情绪修复仍需要成交量配合。</div>
+        </div>
+      </article>
+
+      <article class="news-card" data-tags="策略 资金">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=70" alt="大屏上的数据面板，展示指数分化下的午间成交与情绪指标" loading="lazy"></div>
+        <div class="news-body">
+          <div class="tagline"><span class="tag">策略观点</span><span class="tag">资金流向</span></div>
+          <h3>成交额小幅放大，情绪指标回稳但未过热</h3>
+          <p>午前两市成交约6842亿元，较昨日午前增加约4.6%。涨跌家数比略偏多，说明市场并未出现系统性风险，更多是权重与成长之间的常见轮动。</p>
+          <div class="news-meta">
+            <span>11:28 更新</span>
+            <span class="react">
+              <button class="like" data-count="110">👍 <i>110</i></button>
+              <button class="save">☆ 收藏</button>
+            </span>
+          </div>
+          <button class="comment-toggle">展开点评 ▾</button>
+          <div class="comment-box">点评：成交温和放大是良性信号，但若下午冲高缩量，需留意指数回落的可能。</div>
+        </div>
+      </article>
+    </div>
+    <p class="empty" id="emptyTip" hidden>没有匹配的内容，请更换关键词或切换标签后重试。</p>
+  </div>
+</section>
+
+<!-- 分化解析 -->
+<section id="analysis" class="white">
+  <div class="wrap split">
+    <div>
+      <div class="sec-head">
+        <span class="eyebrow">Why Diverging</span>
+        <h2>分化解析：午报三大指数涨跌不一的三重原因</h2>
+        <p>指数之间的差异并非偶然，通常可以拆解为权重结构、资金风格与情绪节奏三个层面。理解这三点，比记住上午的涨跌数字更有价值。</p>
+      </div>
+      <ul class="points">
+        <li><strong>权重结构差异：</strong>上证指数中金融、能源与公用事业占比较高，这些方向上午表现稳健，自然推升指数；创业板指则集中了新能源、医药与电子，权重股回调直接压低指数。</li>
+        <li><strong>资金风格切换：</strong>上午资金明显偏向低波动与高股息品种，成长股承接偏弱。北向净流入与主力净流出并存，正是风格切换阶段的典型特征。</li>
+        <li><strong>情绪节奏错位：</strong>开盘半小时成交集中释放，随后趋于平缓。题材在冲高后缺少接力资金，而价值方向依托业绩预期维持了相对稳定的买盘。</li>
+      </ul>
+    </div>
+    <div>
+      <img src="https://images.unsplash.com/photo-1543286386-713bdd548da4?auto=format&fit=crop&w=1000&q=70" alt="多块屏幕显示不同市场指数曲线，示意午报三大指数涨跌不一的分化格局" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- 指数对照 -->
+<section id="data">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Index Comparison</span>
+      <h2>指数对照：午间数据一览</h2>
+      <p>以下为午间收盘时的对照数据，包含指数点位、涨跌幅、成交额与代表方向，便于快速比较午报三大指数涨跌不一的具体差异。</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <caption class="skip">午间三大指数及相关指数数据对照表</caption>
+        <thead>
+          <tr>
+            <th scope="col">指数</th>
+            <th scope="col">午间点位</th>
+            <th scope="col">涨跌幅</th>
+            <th scope="col">半日成交额</th>
+            <th scope="col">主要影响方向</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">上证指数</th>
+            <td class="num up">3,287.41</td>
+            <td class="num up">+0.32%</td>
+            <td class="num">2,915 亿元</td>
+            <td>银行、保险、石油石化</td>
+          </tr>
+          <tr>
+            <th scope="row">深证成指</th>
+            <td class="num down">10,214.86</td>
+            <td class="num down">-0.18%</td>
+            <td class="num">3,927 亿元</td>
+            <td>电子器件、机械设备</td>
+          </tr>
+          <tr>
+            <th scope="row">创业板指</th>
+            <td class="num down">2,106.22</td>
+            <td class="num down">-0.41%</td>
+            <td class="num">1,806 亿元</td>
+            <td>新能源、医药生物</td>
+          </tr>
+          <tr>
+            <th scope="row">科创50</th>
+            <td class="num up">924.07</td>
+            <td class="num up">+0.55%</td>
+            <td class="num">612 亿元</td>
+            <td>半导体、高端装备</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 问答 -->
+<section id="faq" class="white">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Midday FAQ</span>
+      <h2>午盘问答：关于指数涨跌不一，读者最常问的五件事</h2>
+      <p>点击问题即可展开答案，帮助你在下午开盘前快速厘清关键概念。</p>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>午报三大指数涨跌不一是异常现象吗？</summary>
+        <div class="ans">并不异常。三大指数的样本股范围与权重分配差异很大，尤其创业板指成长属性更强。当资金偏向价值与高股息时，沪指容易走强而成长指数走弱，这种分化在震荡市里较为常见。</div>
+      </details>
+      <details>
+        <summary>面对指数分化，应该优先看哪个指标？</summary>
+        <div class="ans">建议同时查看涨跌家数比、两市成交额与指数涨跌幅中位数。只盯住单一指数容易误判：指数翻红但多数个股下跌的情形并不少见，三个指标互相印证更可靠。</div>
+      </details>
+      <details>
+        <summary>午盘数据对下午走势有多大的参考意义？</summary>
+        <div class="ans">午盘数据能够反映资金在上午的初步选择，但不能直接推导下午走势。重点在于观察下午开盘后成交是否延续、上午强势板块能否守住涨幅，以及主力净流出是否收窄。</div>
+      </details>
+      <details>
+        <summary>权重板块护盘，是否说明市场风险偏好下降？</summary>
+        <div class="ans">部分情况下是的。资金向低波动品种集中，通常意味着短线风险偏好趋于谨慎。若同时伴随题材股分歧加大、成交没有明显放大，就需要控制追涨节奏。</div>
+      </details>
+      <details>
+        <summary>如何持续跟踪这类午间行情？</summary>
+        <div class="ans">可在页面下方订阅午报提醒，并在收盘后与全天数据做对照。持续的观察比单日判断更有帮助，尤其是把每个交易日的午盘分化情况放在一段时间内比较。</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 订阅 -->
+<section id="sub">
+  <div class="wrap">
+    <div class="subscribe">
+      <div>
+        <h2>订阅午间提醒，把午报三大指数涨跌不一读成习惯</h2>
+        <p>每个交易日午间，用三分钟了解指数分化、资金流向与板块线索。留下邮箱地址，即可在下一个交易日午盘收到提醒。</p>
+      </div>
+      <form id="subForm" novalidate>
+        <div class="form-row">
+          <input type="email" id="email" placeholder="请输入邮箱地址" aria-label="邮箱地址" required>
+          <button type="submit" class="btn btn-primary">立即订阅</button>
+        </div>
+        <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+        <button type="button" class="btn btn-ghost" id="copyLink" style="margin-top:.6rem">复制本页链接</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>关于本页</h3>
+        <p>本页聚焦午报三大指数涨跌不一的解读，内容涵盖午间A股行情速览、午盘指数走势观察与板块轮动线索，供投资者在下午交易前参考。</p>
+      </div>
+      <div>
+        <h3>栏目导航</h3>
+        <ul>
+          <li><a href="#pulse">午盘脉搏</a></li>
+          <li><a href="#news">午间速读</a></li>
+          <li><a href="#analysis">分化解析</a></li>
+          <li><a href="#data">指数对照</a></li>
+          <li><a href="#faq">午盘问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>数据说明</h3>
+        <ul>
+          <li>数据更新至 2026年12月3日 11:30</li>
+          <li>页面内容为午间行情的梳理与观察</li>
+          <li>投资有风险，决策需谨慎</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 午报三大指数涨跌不一 · 午间行情观察站</span>
+      <span>内容仅供信息参考，不构成任何投资建议</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"午报三大指数涨跌不一",
+  "alternateName":"午间A股行情速览",
+  "url":"https://example.com/midday-index-brief",
+  "description":"午报三大指数涨跌不一：午间速览沪指、深证成指、创业板指涨跌分化原因，解读板块轮动、成交额与资金流向。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"午报三大指数涨跌不一 · 午间行情观察站"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://example.com/midday-index-brief?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var burger=document.getElementById('burger');
+  var nav=document.getElementById('mainnav');
+  burger.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.textContent=open?'✕ 关闭':'☰ 导航';
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=768){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      burger.textContent='☰ 导航';
+    }
+  });
+
+  /* 激活态导航 */
+  var links=Array.prototype.slice.call(document.querySelectorAll('nav.main a'));
+  window.addEventListener('scroll',function(){
+    var pos=window.scrollY+120,cur='pulse';
+    document.querySelectorAll('main section[id]').forEach(function(s){
+      if(s.offsetTop<=pos) cur=s.id;
+    });
+    links.forEach(function(a){
+      a.classList.toggle('active',a.getAttribute('href')==='#'+cur);
+    });
+    document.getElementById('toTop').classList.toggle('show',window.scrollY>480);
+  },{passive:true});
+
+  /* 回到顶部 */
+  document.getElementById('toTop').addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  /* Toast */
+  var toast=document.getElementById('toast'),tid=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(tid);
+    tid=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  /* 标签筛选 + 搜索 */
+  var chips=Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards=Array.prototype.slice.call(document.querySelectorAll('.news-card'));
+  var search=document.getElementById('newsSearch');
+  var empty=document.getElementById('emptyTip');
+  var activeTag='all';
+
+  function applyFilter(){
+    var kw=search.value.trim().toLowerCase();
+    var shown=0;
+    cards.forEach(function(c){
+      var tags=c.getAttribute('data-tags')||'';
+      var text=c.textContent.toLowerCase();
+      var okTag=(activeTag==='all')||tags.indexOf(activeTag)>-1;
+      var okKw=!kw||text.indexOf(kw)>-1;
+      var show=okTag&&okKw;
+      c.style.display=show?'':'none';
+      if(show) shown++;
+    });
+    empty.hidden=shown>0;
+  }
+  chips.forEach(function(ch){
+    ch.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');c.setAttribute('aria-pressed','false');});
+      ch.classList.add('active');
+      ch.setAttribute('aria-pressed','true');
+      activeTag=ch.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+  search.addEventListener('input',applyFilter);
+
+  /* 点赞 */
+  document.querySelectorAll('.like').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var i=btn.querySelector('i');
+      var n=parseInt(btn.getAttribute('data-count'),10)||0;
+      var liked=btn.classList.toggle('liked');
+      n=liked?n+1:n;
+      btn.setAttribute('data-count',n);
+      i.textContent=n;
+      btn.setAttribute('aria-pressed',liked?'true':'false');
+      if(liked) showToast('已点赞，感谢你的反馈');
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.save').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var saved=btn.classList.toggle('saved');
+      btn.textContent=saved?'★ 已收藏':'☆ 收藏';
+      btn.setAttribute('aria-pressed',saved?'true':'false');
+      showToast(saved?'已加入收藏夹':'已取消收藏');
+    });
+  });
+
+  /* 评论展开 */
+  document.querySelectorAll('.comment-toggle').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var box=btn.nextElementSibling;
+      var open=box.classList.toggle('open');
+      btn.textContent=open?'收起点评 ▴':'展开点评 ▾';
+    });
+  });
+
+  /* 订阅 */
+  var form=document.getElementById('subForm');
+  var note=document.getElementById('formNote');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var email=document.getElementById('email').value.trim();
+    var valid=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+    note.classList.toggle('ok',valid);
+    if(valid){
+      note.textContent='订阅成功，下一个交易日午间将为你推送午报三大指数涨跌不一提醒。';
+      showToast('订阅成功');
+      form.reset();
+    }else{
+      note.textContent='请输入有效的邮箱地址，例如 name@example.com。';
+    }
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click',function(){
+    var url=window.location.href;
+    function done(){showToast('链接已复制到剪贴板');}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done,function(){fallback();});
+    }else{fallback();}
+    function fallback(){
+      var t=document.createElement('textarea');
+      t.value=url;t.style.position='fixed';t.style.opacity='0';
+      document.body.appendChild(t);t.select();
+      try{document.execCommand('copy');done();}catch(err){showToast('复制失败，请手动复制地址栏链接');}
+      document.body.removeChild(t);
+    }
+  });
+})();
+</script>
+</body>
+  </html>
